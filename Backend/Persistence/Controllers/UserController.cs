@@ -197,5 +197,21 @@ public class UserController : ControllerBase
             return BadRequest(e.Message);
         }
     }
+
+    [HttpGet("GetUsersPaged")]
+    public async Task<ActionResult> GetUsersPaged(
+        [FromQuery] int start = 0,
+        [FromQuery] int count = 100)
+    {
+        try
+        {
+            var users = await _repository.GetUsersPagedAsync(start, count);
+            return Ok(users.Select(UserMapper.ToEntity).ToList());
+        }
+        catch (Exception e)
+        {
+            return BadRequest(e.Message);
+        }
+    }
 }
 

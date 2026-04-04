@@ -127,4 +127,16 @@ public class UserRepository
         var userDto = UserMapperDE.ToDto(userEntity);
         return UserMapper.ToBusiness(userDto);
     }
+
+    public async Task<List<User>> GetUsersPagedAsync(int start, int count)
+    {
+        var users = await _context.Users
+            .OrderByDescending(u => u.Points)
+            .Skip(start)
+            .Take(count)
+            .ToListAsync();
+
+        var dtos = users.Select(UserMapperDE.ToDto).ToList();
+        return dtos.Select(UserMapper.ToBusiness).ToList();
+    }
 }
